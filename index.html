@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>알바생 키우기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#141a24; --bg2:#0c1017; --accent:#7FE7FF; --particle:#bfefff;
+    --card:#1B2028; --card-hi:#232A34; --line:#323B49;
+    --text:#F2F5F8; --text-dim:#8C96A6;
+    --amber:#FFC24B; --violet:#C29CFF; --green:#7ED957;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0c1017;}
+  body{font-family:'Gowun Dodum','Inter',sans-serif; color:var(--text); min-height:100vh; -webkit-font-smoothing:antialiased;}
+  .disp{font-family:'Jua','Gowun Dodum',sans-serif;}
+  .wrap{max-width:960px; margin:0 auto; padding:14px 12px 60px;}
+
+  .topbar{display:flex; justify-content:space-between; align-items:flex-start; padding:4px 4px 12px;}
+  .gold-block .num{font-size:29px; color:var(--amber); line-height:1.1;}
+  .gold-block .rate{font-size:12px; color:var(--text-dim); margin-top:2px;}
+  .career-badge{
+    display:flex; align-items:center; gap:6px;
+    background:var(--card-hi); border:1px solid #4A3A78;
+    padding:8px 12px; border-radius:20px; font-size:14px; color:var(--violet); font-weight:700;
+  }
+
+  /* ===== LIVING SCENE ===== */
+  .scene{
+    position:relative;
+    border-radius:20px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    aspect-ratio:2 / 1;
+    min-height:300px;
+    background-image:
+      linear-gradient(180deg, rgba(5,8,13,.16), rgba(5,8,13,.48)),
+      var(--scene-image, none),
+      radial-gradient(circle at 25% 15%, rgba(255,255,255,.05), transparent 40%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    background-size:cover, cover, auto, auto;
+    background-position:center, center, center, center;
+    background-repeat:no-repeat;
+    transition:background-color 1s ease, background-image .65s ease;
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+    user-select:none; -webkit-user-select:none; -ms-user-select:none;
+  }
+  .scene *{
+    user-select:none; -webkit-user-select:none; -ms-user-select:none;
+    -webkit-user-drag:none;
+  }
+  .scene.has-background .scene-decor{display:none;}
+  .scene.has-background .flicker{opacity:.025;}
+  .scene.has-background .crowd{
+    background:linear-gradient(180deg, rgba(8,12,18,.05), rgba(8,12,18,.20));
+  }
+  .scene.has-background .click-guide{
+    text-shadow:0 2px 8px rgba(0,0,0,.9);
+  }
+  .scene-decor{
+    position:absolute; right:10px; top:10px;
+    font-size:64px; opacity:.10; filter:blur(.3px);
+    pointer-events:none; user-select:none;
+    transition:opacity .6s ease;
+  }
+  .scene-stage-label{
+    position:absolute; left:14px; top:12px;
+    font-size:12px; font-weight:700; color:var(--accent);
+    background:rgba(0,0,0,.28); padding:5px 11px; border-radius:14px;
+    z-index:5; letter-spacing:.02em;
+  }
+  .flicker{
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, var(--accent) 0%, transparent 55%);
+    opacity:.05;
+    animation:flick 3.4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes flick{
+    0%,100%{opacity:.04;}
+    45%{opacity:.11;}
+    50%{opacity:.03;}
+    78%{opacity:.09;}
+  }
+  .particle{
+    position:absolute; bottom:-6px;
+    width:3px; height:3px; border-radius:50%;
+    background:var(--particle);
+    opacity:.55;
+    animation:driftUp linear infinite;
+    pointer-events:none;
+  }
+  @keyframes driftUp{
+    0%{transform:translate(0,0); opacity:0;}
+    10%{opacity:.6;}
+    90%{opacity:.35;}
+    100%{transform:translate(var(--dx,10px), -300px); opacity:0;}
+  }
+  .sparkle{
+    position:absolute; font-size:11px; color:var(--amber);
+    pointer-events:none;
+    animation:sparklePop 1.1s ease-out forwards;
+  }
+  @keyframes sparklePop{
+    0%{opacity:0; transform:scale(.3) rotate(0deg);}
+    30%{opacity:1; transform:scale(1.15) rotate(45deg);}
+    100%{opacity:0; transform:scale(.6) rotate(90deg) translateY(-14px);}
+  }
+
+  .crowd{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .worker{
+    position:absolute;
+    left:0;
+    top:0;
+    width:66px;
+    height:66px;
+    pointer-events:none;
+    will-change:transform;
+    filter:brightness(.78) saturate(.82) drop-shadow(0 7px 4px rgba(0,0,0,.42));
+  }
+  .worker::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:1px;
+    width:58%;
+    height:9%;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:rgba(0,0,0,.42);
+    filter:blur(3px);
+    z-index:-1;
+  }
+  .worker img,.worker svg{
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center bottom;
+    display:block;
+    transform-origin:center bottom;
+    animation:workerStep .42s ease-in-out infinite alternate;
+  }
+  .worker.paused img,.worker.paused svg{animation-play-state:paused;}
+  .worker.facing-left img,.worker.facing-left svg{transform:scaleX(-1);}
+  @keyframes workerStep{
+    from{translate:0 0; rotate:-.8deg;}
+    to{translate:0 -1.5px; rotate:.8deg;}
+  }
+  .click-guide{
+    position:absolute;
+    left:50%; bottom:66px;
+    transform:translateX(-50%);
+    z-index:6;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:7px 14px;
+    border-radius:18px;
+    background:rgba(5,9,15,.58);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(6px);
+    pointer-events:none;
+    text-shadow:0 2px 8px rgba(0,0,0,.9);
+  }
+  .click-guide-icon{font-size:17px; animation:guideTap 1.2s ease-in-out infinite;}
+  @keyframes guideTap{0%,100%{transform:translateY(0)}50%{transform:translateY(4px) scale(.92)}}
+  .click-caption{font-size:12px; color:#d9e0ea; font-weight:600; white-space:nowrap;}
+  .click-caption b{color:#fff;}
+  .worker-img{width:100%; height:100%; object-fit:contain; display:block; pointer-events:none;}
+  .item-character-img{width:36px; height:36px; object-fit:contain; display:block; pointer-events:none;}
+  .float-num{
+    position:absolute; font-family:'Jua',sans-serif; font-size:15px; color:var(--amber);
+    pointer-events:none; animation:floatUp .9s ease-out forwards; z-index:9;
+    text-shadow:0 2px 6px rgba(0,0,0,.85);
+  }
+  .click-impact{
+    position:absolute; width:20px; height:20px;
+    border:2px solid rgba(255,194,75,.9); border-radius:50%;
+    pointer-events:none; z-index:8;
+    animation:clickImpact .45s ease-out forwards;
+  }
+  @keyframes clickImpact{
+    0%{opacity:1; transform:translate(-50%,-50%) scale(.25)}
+    100%{opacity:0; transform:translate(-50%,-50%) scale(2.8)}
+  }
+  @keyframes floatUp{
+    0%{opacity:1; transform:translate(-50%,0);}
+    100%{opacity:0; transform:translate(-50%,-48px);}
+  }
+
+  .progress-wrap{width:100%; max-width:300px; margin:0 auto; position:relative; z-index:4; padding:0 14px 14px;}
+  .progress-track{height:8px; background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--accent), var(--amber)); transition:width .3s ease;}
+  .progress-label{font-size:10.5px; color:var(--text-dim); text-align:center; margin-top:4px;}
+
+  /* ===== TABS ===== */
+  .tabs{display:flex; justify-content:space-around; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:16px 0 12px;}
+  .tab{flex:1; text-align:center; padding:12px 6px 10px; cursor:pointer; color:var(--text-dim); font-weight:700; font-size:13px; border-bottom:2px solid transparent;}
+  .tab .ic{font-size:19px; display:block; margin-bottom:2px;}
+  .tab.active{color:var(--amber); border-bottom-color:var(--amber);}
+
+  .panel-head{display:flex; justify-content:space-between; align-items:center; padding:2px 4px 10px;}
+  .panel-title{font-size:12px; color:var(--text-dim); font-weight:700; text-transform:uppercase; letter-spacing:.05em;}
+  .buy-toggle{display:flex; gap:6px;}
+  .buy-toggle button{background:var(--card-hi); border:1px solid var(--line); color:var(--text-dim); font-weight:700; font-size:11.5px; padding:5px 10px; border-radius:8px; cursor:pointer; font-family:'Gowun Dodum',sans-serif;}
+  .buy-toggle button.active{color:var(--amber); border-color:var(--amber); background:#3a2f10;}
+
+  .item{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 13px; margin-bottom:8px; cursor:pointer; transition:border-color .15s ease, transform .08s ease;}
+  .item:hover{border-color:#4a5568;}
+  .item:active{transform:scale(.99);}
+  .item.disabled{opacity:.42; cursor:not-allowed;}
+  .item-icon{width:40px; height:40px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; background:var(--card-hi); border-radius:11px;}
+  .item-icon svg{width:28px; height:28px;}
+  .item-info{flex:1; min-width:0;}
+  .item-name{font-size:14px; font-weight:700;}
+  .item-desc{font-size:11.5px; color:var(--text-dim); margin-top:1px;}
+  .item-owned{font-size:11px; color:var(--accent); font-weight:700; margin-top:2px;}
+  .item-buy{text-align:right; flex:0 0 auto; min-width:78px;}
+  .item-cost{font-family:'Jua',sans-serif; font-size:15px; color:var(--amber);}
+  .item-cost.cant{color:var(--text-dim);}
+  .item-cost.shard{color:var(--violet);}
+  .item-persec{font-size:10.5px; color:var(--text-dim); margin-top:1px;}
+
+  .prestige-box{background:var(--card); border:1px solid #4A3A78; border-radius:16px; padding:16px; text-align:center; margin-bottom:14px;}
+  .prestige-box p{font-size:12.5px; color:var(--text-dim); line-height:1.6; margin:4px 0 12px;}
+  .prestige-gain{font-size:22px; color:var(--violet); font-family:'Jua',sans-serif;}
+  .rebirth-btn{background:linear-gradient(135deg,#7A5CC7,#4A3A9A); color:#fff; border:none; padding:11px 20px; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer; font-family:'Jua',sans-serif; margin-top:6px;}
+  .rebirth-btn:disabled{background:var(--card-hi); color:var(--text-dim); cursor:not-allowed;}
+
+  .toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--card-hi); border:1px solid var(--amber); color:var(--amber); padding:10px 18px; border-radius:12px; font-weight:700; font-size:13px; box-shadow:0 8px 30px rgba(0,0,0,.4); z-index:50; opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease; font-family:'Jua',sans-serif; text-align:center; max-width:86%;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(6px);}
+
+  .footer-note{text-align:center; color:var(--text-dim); font-size:11px; margin-top:20px;}
+
+  /* ===== ACTIVE PLAY SYSTEMS ===== */
+  .status-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 4px 12px;}
+  .status-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0;}
+  .status-card .label{font-size:10.5px;color:var(--text-dim);}
+  .status-card .value{font-family:'Jua',sans-serif;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .status-card.active{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,194,75,.12) inset;}
+  .combo-box{position:absolute;right:14px;top:12px;z-index:8;text-align:right;pointer-events:none;opacity:0;transform:scale(.9);transition:.18s ease;}
+  .combo-box.show{opacity:1;transform:scale(1);}
+  .combo-num{font-family:'Jua',sans-serif;font-size:28px;color:var(--amber);text-shadow:0 3px 8px rgba(0,0,0,.8);}
+  .combo-mult{font-size:11px;color:#fff;text-shadow:0 2px 6px #000;}
+  .event-card{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:12;width:min(84%,420px);background:rgba(13,18,27,.94);border:1px solid var(--amber);border-radius:16px;padding:14px;text-align:center;box-shadow:0 16px 45px rgba(0,0,0,.5);display:none;cursor:default;}
+  .event-card.show{display:block;animation:eventIn .22s ease-out;}
+  @keyframes eventIn{from{opacity:0;transform:translate(-50%,-45%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .event-title{font-family:'Jua',sans-serif;font-size:19px;color:var(--amber);}
+  .event-desc{font-size:12px;color:var(--text-dim);margin:4px 0 10px;line-height:1.45;}
+  .event-timer{height:6px;background:#090d13;border-radius:5px;overflow:hidden;margin-bottom:10px;}
+  .event-timer>div{height:100%;background:var(--amber);width:100%;transition:width .1s linear;}
+  .event-btn{border:0;border-radius:10px;background:var(--amber);color:#201600;font-family:'Jua',sans-serif;font-size:15px;padding:10px 18px;cursor:pointer;width:100%;}
+  .event-btn:active{transform:scale(.98)}
+  .mission-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 0 10px;}
+  .mission-head{display:flex;justify-content:space-between;gap:10px;align-items:center;}
+  .mission-name{font-size:13px;font-weight:700;}
+  .mission-reward{font-size:11px;color:var(--amber);white-space:nowrap;}
+  .mission-track{height:8px;background:#0b0f15;border-radius:6px;overflow:hidden;margin-top:8px;}
+  .mission-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--amber));width:0%;transition:width .25s ease;}
+  .mission-foot{font-size:10.5px;color:var(--text-dim);margin-top:5px;display:flex;justify-content:space-between;}
+  .skill-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0;}
+  .skill-btn{background:linear-gradient(135deg,#e0a82e,#ffca58);border:0;border-radius:12px;color:#241700;font-family:'Jua',sans-serif;font-size:14px;padding:11px 14px;cursor:pointer;}
+  .skill-btn:disabled{background:var(--card-hi);color:var(--text-dim);cursor:not-allowed;}
+  .skill-meter{min-width:92px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;}
+  .skill-meter .label{font-size:10px;color:var(--text-dim);}
+  .skill-track{height:7px;background:#0b0f15;border-radius:5px;overflow:hidden;margin-top:5px;}
+  .skill-fill{height:100%;background:var(--violet);width:0%;transition:width .2s ease;}
+  .scene.rush{animation:rushPulse 1s ease-in-out infinite alternate;}
+  @keyframes rushPulse{from{box-shadow:0 0 0 rgba(255,194,75,0)}to{box-shadow:0 0 30px rgba(255,194,75,.24)}}
+  .offline-modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:100;}
+  .offline-modal.show{display:flex;}
+  .offline-card{width:min(420px,100%);background:var(--card);border:1px solid var(--amber);border-radius:20px;padding:20px;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.55);}
+  .offline-card h2{font-family:'Jua',sans-serif;font-size:22px;margin:0 0 4px;color:var(--amber);}
+  .offline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}
+  .offline-stat{background:var(--card-hi);border-radius:11px;padding:10px;}
+  .offline-stat small{display:block;color:var(--text-dim);font-size:10px;}
+  .offline-stat b{display:block;margin-top:3px;font-family:'Jua',sans-serif;}
+  .offline-close{width:100%;border:0;border-radius:11px;background:var(--amber);color:#201600;padding:11px;font-family:'Jua',sans-serif;font-size:15px;cursor:pointer;}
+  @media(max-width:560px){.status-row{grid-template-columns:1fr 1fr}.status-card:last-child{grid-column:1/-1}.scene{min-height:270px}.click-guide{bottom:54px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="gold-block">
+      <div class="num disp" id="goldDisplay">0</div>
+      <div class="rate">초당 <span id="rateDisplay">0</span> 원</div>
+    </div>
+    <div class="career-badge">🔁 <span id="shardDisplay">0</span></div>
+  </div>
+
+  <div class="status-row">
+    <div class="status-card" id="comboStatus"><div class="label">현재 콤보</div><div class="value" id="comboStatusValue">0 COMBO</div></div>
+    <div class="status-card"><div class="label">클릭 보너스</div><div class="value" id="clickBonusValue">x1.00</div></div>
+    <div class="status-card" id="rushStatus"><div class="label">매장 상황</div><div class="value" id="rushStatusValue">평온한 근무</div></div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="scene-stage-label" id="stageLabel">편의점 알바생</div>
+    <div class="scene-decor" id="stageDecor">🏪</div>
+    <div class="flicker"></div>
+    <div class="particle-layer" id="particleLayer"></div>
+    <div class="combo-box" id="comboBox"><div class="combo-num" id="comboNum">0 COMBO</div><div class="combo-mult" id="comboMult">수익 x1.00</div></div>
+    <div class="event-card" id="eventCard">
+      <div class="event-title" id="eventTitle">손님 요청</div>
+      <div class="event-desc" id="eventDesc">빠르게 처리하면 추가 보상을 받아요.</div>
+      <div class="event-timer"><div id="eventTimerFill"></div></div>
+      <button class="event-btn" id="eventBtn" type="button">지금 처리하기</button>
+    </div>
+    <div class="crowd" id="crowd"></div>
+    <div class="click-guide">
+      <div class="click-guide-icon">👆</div>
+      <div class="click-caption">배경을 클릭해 일하기 · <b id="clickPowerText">+1</b>원</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">다음 승진까지</div>
+    </div>
+  </div>
+
+  <div class="mission-box">
+    <div class="mission-head"><div class="mission-name" id="missionName">첫 손님 15명 응대하기</div><div class="mission-reward" id="missionReward">보상 120원</div></div>
+    <div class="mission-track"><div class="mission-fill" id="missionFill"></div></div>
+    <div class="mission-foot"><span id="missionProgress">0 / 15</span><span>완료 시 자동 수령</span></div>
+    <div class="skill-row">
+      <button class="skill-btn" id="skillBtn" type="button" disabled>🔥 열정 폭발 · 10초간 2배</button>
+      <div class="skill-meter"><div class="label">열정 게이지</div><div class="skill-track"><div class="skill-fill" id="skillFill"></div></div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="shop"><span class="ic">🧑‍💼</span>고용하기</div>
+    <div class="tab" data-tab="upgrade"><span class="ic">🎓</span>스펙쌓기</div>
+    <div class="tab" data-tab="prestige"><span class="ic">🔁</span>회귀</div>
+  </div>
+
+  <div id="tab-shop">
+    <div class="panel-head">
+      <div class="panel-title">직원 고용</div>
+      <div class="buy-toggle" id="buyToggle">
+        <button data-n="1" class="active">x1</button>
+        <button data-n="10">x10</button>
+        <button data-n="max">MAX</button>
+      </div>
+    </div>
+    <div id="itemList"></div>
+  </div>
+
+  <div id="tab-upgrade" style="display:none;">
+    <div class="panel-head"><div class="panel-title">자기계발</div></div>
+    <div id="upgradeList"></div>
+  </div>
+
+  <div id="tab-prestige" style="display:none;">
+    <div class="prestige-box">
+      <div class="disp" style="font-size:15px; color:var(--text);">회귀</div>
+      <p>이번 생의 기억을 가지고 <b style="color:var(--violet)">다시 알바생으로 회귀</b>해요.<br>돈과 직원은 초기화되지만, <b style="color:var(--violet)">커리어 포인트</b>로 영구히 더 강해져요.</p>
+      <div class="prestige-gain" id="prestigeGain">+0 포인트</div>
+      <button class="rebirth-btn" id="rebirthBtn">회귀하기</button>
+    </div>
+    <div id="gemUpgradeList"></div>
+  </div>
+
+  <div class="footer-note">자동 저장됨 · 잠깐 꺼도 직원들은 계속 일하고 있어요</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="offline-modal" id="offlineModal">
+  <div class="offline-card">
+    <h2>다시 출근했어요!</h2>
+    <div style="font-size:12px;color:var(--text-dim)">자리를 비운 동안 직원들이 매장을 운영했습니다.</div>
+    <div class="offline-grid">
+      <div class="offline-stat"><small>근무 시간</small><b id="offlineTime">0분</b></div>
+      <div class="offline-stat"><small>응대한 손님</small><b id="offlineCustomers">0명</b></div>
+      <div class="offline-stat"><small>획득 매출</small><b id="offlineGold">0원</b></div>
+      <div class="offline-stat"><small>다음 목표</small><b id="offlineNext">첫 승진</b></div>
+    </div>
+    <button class="offline-close" id="offlineClose" type="button">근무 시작하기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- character SVG builder ----------
+  function worker(bodyColor, skinColor, badge, size){
+    size = size || 34;
+    return `<svg viewBox="0 0 40 44" width="${size}" height="${size}">
+      <ellipse cx="20" cy="41" rx="11" ry="2.4" fill="rgba(0,0,0,.3)"/>
+      <path d="M9 34 Q9 22 20 22 Q31 22 31 34 Z" fill="${bodyColor}"/>
+      <circle cx="20" cy="12" r="9.5" fill="${skinColor}"/>
+      <circle cx="16" cy="11.5" r="1.3" fill="#2b2320"/>
+      <circle cx="24" cy="11.5" r="1.3" fill="#2b2320"/>
+      <path d="M16.5 15.5 Q20 18 23.5 15.5" stroke="#2b2320" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="29" cy="30" r="7.2" fill="#0009"/>
+      <text x="29" y="33.2" font-size="9" text-anchor="middle">${badge}</text>
+    </svg>`;
+  }
+  function playerAvatar(size){
+    size = size || 100;
+    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}">
+      <ellipse cx="50" cy="94" rx="30" ry="5" fill="rgba(0,0,0,.28)"/>
+      <path d="M20 82 Q20 52 50 52 Q80 52 80 82 Z" fill="#4CC2E8"/>
+      <path d="M30 60 L38 76 L44 66 Z" fill="#3AA9CC"/>
+      <path d="M70 60 L62 76 L56 66 Z" fill="#3AA9CC"/>
+      <circle cx="50" cy="32" r="24" fill="#FFD9AE"/>
+      <path d="M26 28 Q26 8 50 8 Q74 8 74 28 L74 20 Q50 24 26 20 Z" fill="#3B2A1E"/>
+      <circle cx="41" cy="32" r="2.6" fill="#2b2320"/>
+      <circle cx="59" cy="32" r="2.6" fill="#2b2320"/>
+      <path d="M40 40 Q50 47 60 40" stroke="#2b2320" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="24" cy="34" r="4.5" fill="#FF9E9E"/>
+      <circle cx="76" cy="34" r="4.5" fill="#FF9E9E"/>
+      <rect x="35" y="70" width="30" height="18" rx="4" fill="#FFF6E5"/>
+      <text x="50" y="83" font-size="12" text-anchor="middle">🥪</text>
+    </svg>`;
+  }
+
+  const ITEMS = [
+    {id:'alba',    name:'알바생',       image:'./assets/alba.png', body:'#4CAF7D', skin:'#FFD9AE', badge:'🥪', desc:'열정 하나로 버티는 신입',   baseCost:15,        baseProd:0.1},
+    {id:'cashier', name:'캐셔 정직원',   image:'./assets/cashier.png', body:'#3E7BD6', skin:'#FFD9AE', badge:'🧾', desc:'계산이 빛의 속도',         baseCost:100,       baseProd:1},
+    {id:'sub',     name:'부매니저',     image:'./assets/planner.png', body:'#8B5FD6', skin:'#F0C9A0', badge:'📋', desc:'재고와 스케줄을 관리',       baseCost:1100,      baseProd:8},
+    {id:'manager', name:'매니저',       body:'#33477A', skin:'#FFD9AE', badge:'👔', desc:'매장 전체를 총괄',           baseCost:12000,     baseProd:47},
+    {id:'chief',   name:'점장',         body:'#C9962E', skin:'#F0C9A0', badge:'🏅', desc:'내 이름 걸고 운영하는 매장', baseCost:130000,    baseProd:260},
+    {id:'area',    name:'지역 관리자',   body:'#6B7280', skin:'#FFD9AE', badge:'🚗', desc:'여러 매장을 순회 관리',       baseCost:1400000,   baseProd:1400},
+    {id:'hq',      name:'로봇 직원',     image:'./assets/robot.png', body:'#2AA9C7', skin:'#F0C9A0', badge:'💻', desc:'자동화로 쉬지 않고 일함',        baseCost:20000000,  baseProd:7800},
+    {id:'exec',    name:'임원진',       body:'#1A1A1A', skin:'#FFD9AE', badge:'⌚', desc:'금시계를 찬 의사결정권자',    baseCost:330000000, baseProd:44000},
+  ];
+
+  function itemCharacter(it, className){
+    if(it.image){
+      return `<img src="${it.image}" class="${className}" alt="${it.name}" draggable="false">`;
+    }
+    return worker(it.body, it.skin, it.badge, className === 'item-character-img' ? 28 : 34);
+  }
+
+  const UPGRADES = [
+    {id:'passion', name:'청춘 열정 페이', icon:'🔥', desc:'클릭 파워 x2',   cost:500,     type:'click', mult:2},
+    {id:'license', name:'자격증 취득',   icon:'📜', desc:'클릭 파워 x2',   cost:5000,    type:'click', mult:2},
+    {id:'card',    name:'명함 제작',     icon:'💳', desc:'전체 생산 +25%', cost:2000,    type:'prod',  mult:0.25},
+    {id:'suit',    name:'정장 한 벌',    icon:'🕴️', desc:'전체 생산 +25%', cost:25000,   type:'prod',  mult:0.25},
+    {id:'mba',     name:'MBA 학위',     icon:'🎓', desc:'클릭 파워 x3',   cost:100000,  type:'click', mult:3},
+    {id:'network', name:'인맥 네트워크', icon:'🤝', desc:'전체 생산 +50%', cost:1000000, type:'prod',  mult:0.5},
+  ];
+
+  const GEM_UPGRADES = [
+    {id:'sense',  name:'회귀자의 감', icon:'⭐', desc:'클릭 파워 +30%',   cost:5,  type:'click',   mult:0.3},
+    {id:'dream',  name:'예지몽',     icon:'🌙', desc:'오프라인 수익 2배', cost:10, type:'offline', mult:1},
+  ];
+
+  const STAGES = [
+    {req:0,          name:'편의점 알바생', decor:'🏪', image:'./assets/stage_01_stall.png', toast:null,
+      colors:{bg1:'#141a24', bg2:'#0c1017', accent:'#7FE7FF', particle:'#bfefff'}},
+    {req:1000,       name:'정직원',        decor:'🏢', toast:'정직원 전환 완료! 사무실로 출근합니다',
+      colors:{bg1:'#1c2433', bg2:'#0e1420', accent:'#9AB8FF', particle:'#cdd9ff'}},
+    {req:50000,      name:'점장',          decor:'🏬', toast:'점장으로 승진! 매장을 직접 운영해요',
+      colors:{bg1:'#2a2013', bg2:'#150f08', accent:'#FFC24B', particle:'#ffe2a8'}},
+    {req:2000000,    name:'프랜차이즈 사장', decor:'🏙️', toast:'프랜차이즈 사장이 되었습니다! 본사로 이동',
+      colors:{bg1:'#101d2b', bg2:'#080d15', accent:'#4DD0E1', particle:'#b6f2ff'}},
+    {req:100000000,  name:'재벌 회장',      decor:'🌆', toast:'재벌 회장 등극! 펜트하우스에서 내려다봅니다',
+      colors:{bg1:'#2b1a0f', bg2:'#150c06', accent:'#FFD35B', particle:'#ffe9b0'}},
+    {req:5000000000, name:'전설의 재계 총수', decor:'👑', toast:'전설의 재계 총수가 되었습니다',
+      colors:{bg1:'#1a1224', bg2:'#0b0710', accent:'#E6C15C', particle:'#f5dfa0'}},
+  ];
+
+  let state = {
+    gold:0, displayGold:0, totalEarned:0, shards:0,
+    owned:{}, upgradesBought:{}, gemUpgradesBought:{},
+    buyMode:1, activeTab:'shop', _earnedShards:0, _lastStage:-1,
+    combo:0, lastClickAt:0, totalClicks:0, skill:0, skillUntil:0, rushUntil:0,
+    missionIndex:0, missionProgress:0, eventActive:false, eventEndsAt:0,
+  };
+  ITEMS.forEach(it => state.owned[it.id] = 0);
+
+  const COST_GROWTH = 1.15;
+
+  function fmt(n){
+    n = Math.floor(n * 100) / 100;
+    if(n < 1000) return (Math.round(n*100)/100).toString();
+    const units = [{v:1e12,s:'조'},{v:1e8,s:'억'},{v:1e4,s:'만'}];
+    for(const u of units){
+      if(n >= u.v){
+        const val = n / u.v;
+        return (val < 100 ? val.toFixed(1) : Math.floor(val).toString()) + u.s;
+      }
+    }
+    return Math.floor(n).toLocaleString();
+  }
+
+  function prodMult(){
+    let m = 1 + state.shards * 0.02;
+    UPGRADES.filter(u=>u.type==='prod' && state.upgradesBought[u.id]).forEach(u => m += u.mult);
+    return m;
+  }
+  function clickMult(){
+    let m = 1;
+    UPGRADES.filter(u=>u.type==='click' && state.upgradesBought[u.id]).forEach(u => m *= u.mult);
+    GEM_UPGRADES.filter(u=>u.type==='click' && state.gemUpgradesBought[u.id]).forEach(u => m *= (1+u.mult));
+    return m;
+  }
+  function offlineMult(){
+    return GEM_UPGRADES.some(u=>u.type==='offline' && state.gemUpgradesBought[u.id]) ? 2 : 1;
+  }
+  function itemCost(it, n){
+    const owned = state.owned[it.id];
+    if(n === 1) return Math.ceil(it.baseCost * Math.pow(COST_GROWTH, owned));
+    let total = 0;
+    for(let i=0;i<n;i++) total += it.baseCost * Math.pow(COST_GROWTH, owned+i);
+    return Math.ceil(total);
+  }
+  function maxAffordable(it){
+    let owned = state.owned[it.id], gold = state.gold, n = 0;
+    while(true){
+      const c = it.baseCost * Math.pow(COST_GROWTH, owned+n);
+      if(gold - c < 0) break;
+      gold -= c; n++;
+      if(n > 5000) break;
+    }
+    return n;
+  }
+  function activePowerMult(){ return Date.now() < state.skillUntil ? 2 : 1; }
+  function rushMult(){ return Date.now() < state.rushUntil ? 3 : 1; }
+  function comboMultValue(){ return 1 + Math.min(state.combo, 50) * 0.02; }
+  function perSecTotal(){
+    let total = 0;
+    ITEMS.forEach(it => { total += it.baseProd * state.owned[it.id]; });
+    return total * prodMult() * activePowerMult() * rushMult();
+  }
+  function clickPower(){
+    const albaBonus = 1 + state.owned['alba'] * 0.05;
+    return 1 * albaBonus * clickMult() * (1 + state.shards*0.02) * comboMultValue() * activePowerMult() * rushMult();
+  }
+
+  const MISSIONS = [
+    {name:'첫 손님 15명 응대하기', target:15, reward:120, type:'click'},
+    {name:'콤보 20 달성하기', target:20, reward:500, type:'combo'},
+    {name:'직원 5명 고용하기', target:5, reward:1400, type:'hire'},
+    {name:'누적 매출 1만 원 달성', target:10000, reward:3000, type:'earn'},
+    {name:'돌발 요청 3회 해결하기', target:3, reward:12000, type:'event'},
+    {name:'누적 매출 10만 원 달성', target:100000, reward:30000, type:'earn'},
+  ];
+  function currentMission(){ return state.missionIndex>=MISSIONS.length ? null : MISSIONS[state.missionIndex]; }
+  function missionValue(m){
+    if(!m) return 0;
+    if(m.type==='click') return state.totalClicks;
+    if(m.type==='combo') return Math.max(state.missionProgress, state.combo);
+    if(m.type==='hire') return ITEMS.reduce((a,it)=>a+state.owned[it.id],0);
+    if(m.type==='earn') return state.totalEarned;
+    return state.missionProgress;
+  }
+  function updateMission(){
+    const m=currentMission();
+    if(!m){
+      document.getElementById('missionName').textContent='현재 준비된 미션을 모두 완료했어요';
+      document.getElementById('missionReward').textContent='다음 업데이트 예정';
+      document.getElementById('missionProgress').textContent='완료';
+      document.getElementById('missionFill').style.width='100%';
+      return;
+    }
+    const val=Math.min(m.target, missionValue(m));
+    document.getElementById('missionName').textContent=m.name;
+    document.getElementById('missionReward').textContent='보상 '+fmt(m.reward)+'원';
+    document.getElementById('missionProgress').textContent=fmt(val)+' / '+fmt(m.target);
+    document.getElementById('missionFill').style.width=(val/m.target*100)+'%';
+    if(val>=m.target){
+      state.gold+=m.reward; state.totalEarned+=m.reward; state.missionIndex++;
+      state.missionProgress=0; showToast('미션 완료! +'+fmt(m.reward)+'원'); save();
+    }
+  }
+  function updateActiveUI(){
+    if(state.combo>0 && Date.now()-state.lastClickAt>1400) state.combo=0;
+    const cm=comboMultValue();
+    document.getElementById('comboStatusValue').textContent=state.combo+' COMBO';
+    document.getElementById('clickBonusValue').textContent='x'+cm.toFixed(2);
+    document.getElementById('comboStatus').classList.toggle('active',state.combo>=10);
+    document.getElementById('comboBox').classList.toggle('show',state.combo>1);
+    document.getElementById('comboNum').textContent=state.combo+' COMBO';
+    document.getElementById('comboMult').textContent='수익 x'+cm.toFixed(2);
+    const rush=Date.now()<state.rushUntil;
+    document.getElementById('rushStatusValue').textContent=rush?'🔥 러시타임 x3':'평온한 근무';
+    document.getElementById('rushStatus').classList.toggle('active',rush);
+    document.getElementById('scene').classList.toggle('rush',rush);
+    document.getElementById('skillFill').style.width=Math.min(100,state.skill)+'%';
+    document.getElementById('skillBtn').disabled=state.skill<100 || Date.now()<state.skillUntil;
+    document.getElementById('skillBtn').textContent=Date.now()<state.skillUntil?'🔥 열정 폭발 중!':'🔥 열정 폭발 · 10초간 2배';
+    updateMission();
+  }
+
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._h);
+    showToast._h = setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+
+  // ---------- crowd rendering (grounded horizontal walking workers) ----------
+  const walkingWorkers = new Map();
+  let walkingAnimationStarted = false;
+  let lastWalkFrame = performance.now();
+
+  // 이 배경의 타일 바닥에 맞춘 발바닥 기준선입니다.
+  // 직원은 앞뒤로 이동하지 않고, 각 줄의 빈 바닥 구간 안에서 좌우로만 움직입니다.
+  const WALK_LANES = [0.64, 0.73, 0.82];
+  const WALK_BOUNDS = [
+    {left:0.54, right:0.78}, // 뒤쪽: 상자와 조리대 사이의 좁은 빈 통로
+    {left:0.26, right:0.84}, // 중간: 중앙 타일 바닥
+    {left:0.06, right:0.94}  // 앞쪽: 넓은 전면 바닥
+  ];
+
+  function desiredVisualWorkers(){
+    const result = [];
+    ITEMS.forEach(it => {
+      const owned = state.owned[it.id];
+      if(owned <= 0) return;
+      const shown = Math.min(owned, 6);
+      for(let i=0; i<shown; i++){
+        result.push({key:`${it.id}-${i}`, it, index:i, owned});
+      }
+    });
+    return result.slice(0, 20);
+  }
+
+  function laneForOrder(order){
+    // 같은 직종이 전부 한 줄에 겹치지 않도록 안정적으로 분산합니다.
+    return order % WALK_LANES.length;
+  }
+
+  function createWalkingWorker(entry, order){
+    const crowd = document.getElementById('crowd');
+    const el = document.createElement('div');
+    el.className = 'worker';
+    el.dataset.workerKey = entry.key;
+    el.innerHTML = itemCharacter(entry.it, 'worker-img');
+
+    const lane = laneForOrder(order);
+    // 원본 PNG의 과도한 투명 여백을 제거했으므로 실제 캐릭터가 이 크기를 꽉 채웁니다.
+    const laneSize = [104, 120, 138][lane];
+    const size = laneSize;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.zIndex = String(10 + lane);
+    crowd.appendChild(el);
+
+    const bounds = crowd.getBoundingClientRect();
+    const laneBounds = WALK_BOUNDS[lane];
+    const minX = bounds.width * laneBounds.left;
+    const maxX = Math.max(minX, bounds.width * laneBounds.right - size);
+    const direction = Math.random() < 0.5 ? -1 : 1;
+    const speed = 17 + Math.random() * 14;
+    const x = minX + Math.random() * Math.max(1, maxX - minX);
+
+    const model = {
+      key: entry.key,
+      el,
+      itemId: entry.it.id,
+      index: entry.index,
+      size,
+      lane,
+      x,
+      vx: speed * direction,
+      pauseUntil: 0,
+      nextActionAt: performance.now() + 2200 + Math.random() * 5200,
+    };
+    walkingWorkers.set(entry.key, model);
+    updateWalkingWorkerVisual(model, bounds);
+    return model;
+  }
+
+  function renderCrowd(){
+    const desired = desiredVisualWorkers();
+    const desiredKeys = new Set(desired.map(d => d.key));
+
+    // 제거 대상만 없애며 기존 직원의 좌표·방향·속도는 건드리지 않습니다.
+    walkingWorkers.forEach((model, key) => {
+      if(!desiredKeys.has(key)){
+        model.el.remove();
+        walkingWorkers.delete(key);
+      }
+    });
+
+    // 새로 고용된 직원만 추가합니다.
+    desired.forEach((entry, order) => {
+      if(!walkingWorkers.has(entry.key)) createWalkingWorker(entry, order);
+    });
+
+    if(!walkingAnimationStarted){
+      walkingAnimationStarted = true;
+      lastWalkFrame = performance.now();
+      requestAnimationFrame(animateWalkingWorkers);
+    }
+  }
+
+  function updateWalkingWorkerVisual(model, rect){
+    const baseline = rect.height * WALK_LANES[model.lane];
+    const top = baseline - model.size;
+    model.el.style.transform = `translate3d(${model.x}px, ${top}px, 0)`;
+    model.el.classList.toggle('facing-left', model.vx < 0);
+    model.el.classList.toggle('paused', performance.now() < model.pauseUntil);
+  }
+
+  function animateWalkingWorkers(now){
+    const crowd = document.getElementById('crowd');
+    const rect = crowd.getBoundingClientRect();
+    const dt = Math.min((now - lastWalkFrame) / 1000, 0.05);
+    lastWalkFrame = now;
+
+    walkingWorkers.forEach(model => {
+      const laneBounds = WALK_BOUNDS[model.lane];
+      const minX = rect.width * laneBounds.left;
+      const maxX = Math.max(minX, rect.width * laneBounds.right - model.size);
+
+      // 창 크기가 바뀌어도 직원의 몸 전체가 배경 안에 남습니다.
+      model.x = Math.min(maxX, Math.max(minX, model.x));
+
+      if(now >= model.pauseUntil){
+        model.x += model.vx * dt;
+
+        if(model.x <= minX){
+          model.x = minX;
+          model.vx = Math.abs(model.vx);
+        } else if(model.x >= maxX){
+          model.x = maxX;
+          model.vx = -Math.abs(model.vx);
+        }
+
+        // 일정 시간마다 방향을 바꾸거나 잠깐 멈춥니다. 이동은 오직 좌우입니다.
+        if(now >= model.nextActionAt){
+          const action = Math.random();
+          if(action < 0.36){
+            model.vx *= -1;
+          } else if(action < 0.60){
+            model.pauseUntil = now + 500 + Math.random() * 1100;
+          }
+          model.nextActionAt = now + 2400 + Math.random() * 5600;
+        }
+      }
+
+      updateWalkingWorkerVisual(model, rect);
+    });
+
+    requestAnimationFrame(animateWalkingWorkers);
+  }
+
+  // ---------- scene / stage ----------
+  function currentStageIndex(){
+    let idx = 0;
+    STAGES.forEach((s,i) => { if(state.totalEarned >= s.req) idx = i; });
+    return idx;
+  }
+  function applyStage(idx, announce){
+    const stage = STAGES[idx];
+    const root = document.documentElement.style;
+    root.setProperty('--bg1', stage.colors.bg1);
+    root.setProperty('--bg2', stage.colors.bg2);
+    root.setProperty('--accent', stage.colors.accent);
+    root.setProperty('--particle', stage.colors.particle);
+    const scene = document.getElementById('scene');
+    if(stage.image){
+      root.setProperty('--scene-image', `url("${stage.image}")`);
+      scene.classList.add('has-background');
+    } else {
+      root.setProperty('--scene-image', 'none');
+      scene.classList.remove('has-background');
+    }
+    document.getElementById('stageLabel').textContent = stage.name;
+    document.getElementById('stageDecor').textContent = stage.decor;
+    if(announce && stage.toast) showToast(stage.toast);
+  }
+  function updateStage(){
+    const idx = currentStageIndex();
+    if(idx !== state._lastStage){
+      applyStage(idx, state._lastStage !== -1);
+      state._lastStage = idx;
+    }
+    const stage = STAGES[idx];
+    const next = STAGES[idx+1];
+    if(next){
+      const pct = Math.min(100, (state.totalEarned - stage.req) / (next.req - stage.req) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `다음 승진 "${next.name}"까지 ${fmt(next.req - state.totalEarned)}원`;
+    } else {
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('progressLabel').textContent = '최고 커리어 달성!';
+    }
+  }
+
+  // ---------- particles (living background) ----------
+  function initParticles(){
+    const layer = document.getElementById('particleLayer');
+    for(let i=0;i<16;i++){
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = (Math.random()*100) + '%';
+      p.style.setProperty('--dx', (Math.random()*40-20)+'px');
+      p.style.animationDuration = (6 + Math.random()*6) + 's';
+      p.style.animationDelay = (Math.random()*8) + 's';
+      layer.appendChild(p);
+    }
+  }
+  function spawnSparkle(){
+    const scene = document.getElementById('scene');
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = '✨';
+    s.style.left = (10 + Math.random()*80) + '%';
+    s.style.top = (10 + Math.random()*55) + '%';
+    scene.appendChild(s);
+    setTimeout(()=> s.remove(), 1200);
+  }
+
+  // ---------- shop / upgrade / gem panels ----------
+  function renderShop(){
+    const list = document.getElementById('itemList');
+    list.innerHTML = '';
+    ITEMS.forEach(it => {
+      const n = state.buyMode === 'max' ? Math.max(1, maxAffordable(it)) : state.buyMode;
+      const cost = itemCost(it, n);
+      const can = state.gold >= cost;
+      const row = document.createElement('div');
+      row.className = 'item' + (can ? '' : ' disabled');
+      row.innerHTML = `
+        <div class="item-icon">${itemCharacter(it, 'item-character-img')}</div>
+        <div class="item-info">
+          <div class="item-name">${it.name}</div>
+          <div class="item-desc">${it.desc}</div>
+          <div class="item-owned">보유 ${state.owned[it.id]}명</div>
+        </div>
+        <div class="item-buy">
+          <div class="item-cost ${can ? '' : 'cant'}">${fmt(cost)}원 <span style="font-size:10px;">(x${n})</span></div>
+          <div class="item-persec">+${fmt(it.baseProd)}/초 1인당</div>
+        </div>`;
+      row.addEventListener('click', () => buyItem(it, n, cost));
+      list.appendChild(row);
+    });
+  }
+  function buyItem(it, n, cost){
+    if(state.gold < cost || n < 1) return;
+    state.gold -= cost;
+    state.owned[it.id] += n;
+    state.skill=Math.min(100,state.skill+Math.min(20,n*3));
+    renderShop(); renderCrowd(); updateStatsInstant(); updateActiveUI(); save();
+  }
+  function renderUpgrades(){
+    const list = document.getElementById('upgradeList');
+    list.innerHTML = '';
+    UPGRADES.forEach(u => {
+      const bought = !!state.upgradesBought[u.id];
+      const can = !bought && state.gold >= u.cost;
+      const row = document.createElement('div');
+      row.className = 'item' + (bought || can ? '' : ' disabled');
+      row.innerHTML = `
+        <div class="item-icon" style="font-size:22px;">${u.icon}</div>
+        <div class="item-info">
+          <div class="item-name">${u.name}</div>
+          <div class="item-desc">${u.desc}</div>
+        </div>
+        <div class="item-buy"><div class="item-cost ${bought ? '' : (can ? '' : 'cant')}">${bought ? '완료' : fmt(u.cost)+'원'}</div></div>`;
+      if(!bought){
+        row.addEventListener('click', () => {
+          if(state.gold < u.cost) return;
+          state.gold -= u.cost;
+          state.upgradesBought[u.id] = true;
+          renderUpgrades(); updateStatsInstant(); save();
+        });
+      }
+      list.appendChild(row);
+    });
+  }
+  function renderGemUpgrades(){
+    const list = document.getElementById('gemUpgradeList');
+    list.innerHTML = '';
+    GEM_UPGRADES.forEach(u => {
+      const bought = !!state.gemUpgradesBought[u.id];
+      const can = !bought && state.shards >= u.cost;
+      const row = document.createElement('div');
+      row.className = 'item' + (bought || can ? '' : ' disabled');
+      row.innerHTML = `
+        <div class="item-icon" style="font-size:22px;">${u.icon}</div>
+        <div class="item-info">
+          <div class="item-name">${u.name}</div>
+          <div class="item-desc">${u.desc}</div>
+        </div>
+        <div class="item-buy"><div class="item-cost shard ${bought ? '' : (can ? '' : 'cant')}">${bought ? '완료' : '🔁'+u.cost}</div></div>`;
+      if(!bought){
+        row.addEventListener('click', () => {
+          if(state.shards < u.cost) return;
+          state.shards -= u.cost;
+          state.gemUpgradesBought[u.id] = true;
+          renderGemUpgrades(); updateStatsInstant(); save();
+        });
+      }
+      list.appendChild(row);
+    });
+  }
+
+  function updateStatsInstant(){
+    document.getElementById('rateDisplay').textContent = fmt(perSecTotal());
+    document.getElementById('shardDisplay').textContent = fmt(state.shards);
+    document.getElementById('clickPowerText').textContent = '+' + fmt(clickPower());
+    updatePrestigePanel();
+    updateStage();
+  }
+  function potentialShards(){ return Math.floor(Math.sqrt(state.totalEarned / 1000000)); }
+  function updatePrestigePanel(){
+    const potential = potentialShards();
+    const gain = Math.max(0, potential - state._earnedShards);
+    document.getElementById('prestigeGain').textContent = `+${gain} 포인트`;
+    document.getElementById('rebirthBtn').disabled = gain < 1;
+  }
+  function rebirth(){
+    const potential = potentialShards();
+    const gain = potential - state._earnedShards;
+    if(gain < 1) return;
+    state.shards += gain;
+    state._earnedShards = potential;
+    state.gold = 0; state.displayGold = 0; state.totalEarned = 0;
+    state.combo=0; state.totalClicks=0; state.skill=0; state.skillUntil=0; state.rushUntil=0; state.missionIndex=0; state.missionProgress=0;
+    ITEMS.forEach(it => state.owned[it.id] = 0);
+    Object.keys(state.upgradesBought).forEach(k => delete state.upgradesBought[k]);
+    state._lastStage = -1;
+    showToast(`회귀 완료! 커리어 포인트 +${gain}`);
+    renderShop(); renderUpgrades(); renderGemUpgrades(); renderCrowd();
+    updateStatsInstant(); save();
+  }
+
+  function addGold(amount, fromClick, x, y){
+    state.gold += amount;
+    state.totalEarned += amount;
+    markDirty();
+    if(fromClick){
+      spawnFloat(amount, x, y);
+      if(Math.random() < 0.4) spawnSparkle();
+    }
+  }
+  function spawnFloat(amount, x, y){
+    const scene = document.getElementById('scene');
+    const el = document.createElement('div');
+    el.className = 'float-num';
+    el.textContent = '+' + fmt(amount) + '원';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    scene.appendChild(el);
+    setTimeout(()=> el.remove(), 950);
+  }
+
+  function spawnClickEffect(x, y){
+    const scene = document.getElementById('scene');
+    const impact = document.createElement('div');
+    impact.className = 'click-impact';
+    impact.style.left = x + 'px';
+    impact.style.top = y + 'px';
+    scene.appendChild(impact);
+    setTimeout(()=>impact.remove(), 500);
+  }
+
+  const sceneEl = document.getElementById('scene');
+
+  // 빠르게 연속 클릭해도 텍스트 선택·이미지 드래그가 생기지 않도록 합니다.
+  sceneEl.addEventListener('pointerdown', (e) => {
+    if(e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+  });
+  sceneEl.addEventListener('dragstart', (e) => e.preventDefault());
+  sceneEl.addEventListener('selectstart', (e) => e.preventDefault());
+
+  sceneEl.addEventListener('click', (e) => {
+    if(e.target.closest('#eventCard')) return;
+    const sceneRect = sceneEl.getBoundingClientRect();
+    const x = e.clientX - sceneRect.left;
+    const y = e.clientY - sceneRect.top;
+    const now=Date.now();
+    state.combo = now-state.lastClickAt<900 ? state.combo+1 : 1;
+    state.lastClickAt=now; state.totalClicks++;
+    state.missionProgress=Math.max(state.missionProgress,state.combo);
+    state.skill=Math.min(100,state.skill+2.2);
+    addGold(clickPower(), true, x, y);
+    spawnClickEffect(x, y);
+    updateActiveUI(); save();
+  });
+
+  document.getElementById('skillBtn').addEventListener('click',()=>{
+    if(state.skill<100 || Date.now()<state.skillUntil) return;
+    state.skill=0; state.skillUntil=Date.now()+10000;
+    showToast('열정 폭발! 10초 동안 모든 수익 2배'); updateActiveUI(); save();
+  });
+
+  const EVENT_TYPES=[
+    {title:'VIP 손님 등장!',desc:'5초 안에 응대하면 큰 팁을 받아요.',reward:18},
+    {title:'음료를 쏟았어요!',desc:'빠르게 정리하면 콤보를 지킬 수 있어요.',reward:10},
+    {title:'배달 주문 폭주!',desc:'주문을 처리하면 잠시 러시타임이 시작돼요.',reward:14,rush:true},
+  ];
+  function startRandomEvent(){
+    if(state.eventActive || document.hidden) return;
+    const ev=EVENT_TYPES[Math.floor(Math.random()*EVENT_TYPES.length)];
+    state.eventActive=true; state.eventEndsAt=Date.now()+5500; state.currentEvent=ev;
+    document.getElementById('eventTitle').textContent=ev.title;
+    document.getElementById('eventDesc').textContent=ev.desc;
+    document.getElementById('eventCard').classList.add('show');
+  }
+  function closeEvent(success){
+    if(!state.eventActive) return;
+    const ev=state.currentEvent||EVENT_TYPES[0];
+    state.eventActive=false; document.getElementById('eventCard').classList.remove('show');
+    if(success){
+      const reward=Math.max(50,clickPower()*ev.reward+perSecTotal()*8);
+      addGold(reward,false); state.skill=Math.min(100,state.skill+18);
+      if(currentMission() && currentMission().type==='event') state.missionProgress++;
+      if(ev.rush){state.rushUntil=Date.now()+15000;showToast('러시타임 시작! 15초간 모든 수익 3배');}
+      else showToast('요청 해결! 추가 보상 +'+fmt(reward)+'원');
+    }else{ state.combo=0; showToast('요청을 놓쳤어요. 다음에는 더 빠르게!'); }
+    updateActiveUI(); save();
+  }
+  document.getElementById('eventBtn').addEventListener('click',(e)=>{e.stopPropagation();closeEvent(true);});
+  setInterval(()=>{ if(Math.random()<0.72) startRandomEvent(); },18000);
+  setInterval(()=>{
+    if(!state.eventActive) return;
+    const remain=Math.max(0,state.eventEndsAt-Date.now());
+    document.getElementById('eventTimerFill').style.width=(remain/5500*100)+'%';
+    if(remain<=0) closeEvent(false);
+  },100);
+
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if(!(img instanceof HTMLImageElement)) return;
+    const item = ITEMS.find(it => it.image && img.src.endsWith(it.image.replace('./','/')));
+    if(item) img.replaceWith(document.createRange().createContextualFragment(worker(item.body, item.skin, item.badge, img.classList.contains('item-character-img') ? 28 : 34)));
+  }, true);
+
+  document.getElementById('rebirthBtn').addEventListener('click', rebirth);
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      state.activeTab = tab.dataset.tab;
+      document.getElementById('tab-shop').style.display = state.activeTab==='shop' ? '' : 'none';
+      document.getElementById('tab-upgrade').style.display = state.activeTab==='upgrade' ? '' : 'none';
+      document.getElementById('tab-prestige').style.display = state.activeTab==='prestige' ? '' : 'none';
+    });
+  });
+
+  document.getElementById('buyToggle').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    document.querySelectorAll('#buyToggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.buyMode = btn.dataset.n === 'max' ? 'max' : parseInt(btn.dataset.n);
+    renderShop();
+  });
+
+  // production tick
+  let lastTick = Date.now();
+  setInterval(() => {
+    const now = Date.now();
+    const dt = (now - lastTick) / 1000;
+    lastTick = now;
+    const gain = perSecTotal() * dt;
+    if(gain > 0) addGold(gain, false);
+    if(state.activeTab === 'shop') renderShop();
+  }, 250);
+
+  // ambient sparkle even without clicking
+  setInterval(spawnSparkle, 3200);
+
+  function animateDisplay(){
+    const diff = state.gold - state.displayGold;
+    state.displayGold += Math.abs(diff) > 0.5 ? diff * 0.18 : diff;
+    document.getElementById('goldDisplay').textContent = fmt(state.displayGold);
+    requestAnimationFrame(animateDisplay);
+  }
+  requestAnimationFrame(animateDisplay);
+  setInterval(()=>{updateStatsInstant();updateActiveUI();}, 250);
+
+  let saveDirty = false;
+  let saveInFlight = false;
+  function markDirty(){ saveDirty = true; }
+
+  async function writeSave(){
+    const payload = JSON.stringify({
+      gold: state.gold, totalEarned: state.totalEarned, shards: state.shards,
+      earnedShards: state._earnedShards, owned: state.owned,
+      upgradesBought: state.upgradesBought, gemUpgradesBought: state.gemUpgradesBought,
+      combo:state.combo,totalClicks:state.totalClicks,skill:state.skill,missionIndex:state.missionIndex,missionProgress:state.missionProgress,
+      lastSave: Date.now(),
+    });
+    if(window.storage && window.storage.set) return window.storage.set('alba-idle-save', payload);
+    localStorage.setItem('alba-idle-save', payload);
+    return Promise.resolve();
+  }
+
+  async function trySave(retries){
+    retries = retries === undefined ? 2 : retries;
+    if(!saveDirty || saveInFlight) return;
+    saveInFlight = true;
+    try{
+      await writeSave();
+      saveDirty = false;
+    }catch(e){
+      console.error('save failed, will retry shortly', e);
+      if(retries > 0){
+        setTimeout(() => { saveInFlight = false; trySave(retries - 1); }, 1500);
+        return;
+      }
+      // give up quietly for now; next interval tick will try again since saveDirty stays true
+    }
+    saveInFlight = false;
+  }
+  // backwards-compatible alias used by game logic below
+  function save(){ markDirty(); }
+
+  window.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') trySave(0); });
+  window.addEventListener('beforeunload', () => { if(saveDirty) trySave(0); });
+  function showOfflineReport(elapsed,gain){
+    const mins=Math.floor(elapsed/60); const hours=Math.floor(mins/60); const rest=mins%60;
+    document.getElementById('offlineTime').textContent=hours>0?`${hours}시간 ${rest}분`:`${Math.max(1,mins)}분`;
+    document.getElementById('offlineCustomers').textContent=fmt(Math.max(1,Math.floor(gain/Math.max(1,clickPower()*3))))+'명';
+    document.getElementById('offlineGold').textContent='+'+fmt(gain)+'원';
+    const idx=currentStageIndex(),next=STAGES[idx+1];
+    document.getElementById('offlineNext').textContent=next?next.name:'최고 커리어';
+    document.getElementById('offlineModal').classList.add('show');
+  }
+  document.getElementById('offlineClose').addEventListener('click',()=>document.getElementById('offlineModal').classList.remove('show'));
+
+  async function load(){
+    try{
+      let raw=null;
+      if(window.storage && window.storage.get){ const res=await window.storage.get('alba-idle-save'); raw=res&&res.value; }
+      else raw=localStorage.getItem('alba-idle-save');
+      if(raw){
+        const data = JSON.parse(raw);
+        state.gold = data.gold || 0;
+        state.totalEarned = data.totalEarned || 0;
+        state.shards = data.shards || 0;
+        state._earnedShards = data.earnedShards || 0;
+        state.owned = data.owned || state.owned;
+        state.upgradesBought = data.upgradesBought || {};
+        state.gemUpgradesBought = data.gemUpgradesBought || {};
+        state.displayGold = state.gold;
+        state.combo=0; state.totalClicks=data.totalClicks||0; state.skill=data.skill||0;
+        state.missionIndex=data.missionIndex||0; state.missionProgress=data.missionProgress||0;
+
+        const elapsed = Math.min((Date.now() - (data.lastSave || Date.now())) / 1000, 7200);
+        if(elapsed > 5){
+          const offlineGain = perSecTotal() * elapsed * offlineMult();
+          if(offlineGain > 0){
+            state.gold += offlineGain; state.totalEarned += offlineGain; state.displayGold = state.gold;
+            showOfflineReport(elapsed,offlineGain);
+          }
+        }
+      }
+    }catch(e){ /* no save yet */ }
+    initParticles();
+    applyStage(currentStageIndex(), false);
+    state._lastStage = currentStageIndex();
+    renderShop(); renderUpgrades(); renderGemUpgrades(); renderCrowd();
+    updateStatsInstant(); updateActiveUI();
+  }
+
+  setInterval(trySave, 4000);
+  load().then(() => { saveDirty = false; });
+})();
+</script>
+</body>
+</html>
