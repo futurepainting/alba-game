@@ -288,72 +288,76 @@
   .offline-close{width:100%;border:0;border-radius:11px;background:var(--amber);color:#201600;padding:11px;font-family:'Jua',sans-serif;font-size:15px;cursor:pointer;}
   @media(max-width:560px){.status-row{grid-template-columns:1fr 1fr}.status-card:last-child{grid-column:1/-1}.scene{min-height:270px}.click-guide{bottom:54px}}
 
-/* ===== MOBILE GAME UI V1 ===== */
-:root{
-  --mobile-max:480px;
-  --hud:#171c26e8;
-  --hud-border:rgba(255,255,255,.11);
-  --shadow:0 14px 38px rgba(0,0,0,.34);
-}
-body{
-  background:
-    radial-gradient(circle at 50% -10%, rgba(127,231,255,.12), transparent 33%),
-    linear-gradient(180deg,#0f1520 0%,#090d14 100%);
-  overscroll-behavior-y:none;
-}
-.wrap{max-width:var(--mobile-max);padding:10px 10px calc(104px + env(safe-area-inset-bottom));}
-.topbar{
-  position:sticky;top:0;z-index:30;
-  align-items:center;padding:8px 4px 10px;
-  background:linear-gradient(180deg,rgba(12,16,23,.96),rgba(12,16,23,.78) 75%,transparent);
-  backdrop-filter:blur(10px);
-}
-.gold-block{
-  min-width:162px;padding:8px 13px;border:1px solid var(--hud-border);border-radius:17px;
-  background:linear-gradient(180deg,rgba(38,46,59,.98),rgba(24,29,39,.98));box-shadow:var(--shadow);
-}
-.gold-block .num::before{content:'🪙 ';font-size:.72em;vertical-align:2px}
-.gold-block .num{font-size:25px}.gold-block .rate{font-size:11px}
-.career-badge{min-height:43px;padding:8px 13px;border-radius:16px;box-shadow:var(--shadow);background:linear-gradient(180deg,#31294b,#211d34)}
-.status-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 9px}
-.status-card{min-width:0;padding:8px 5px!important;border-radius:13px!important;text-align:center;background:linear-gradient(180deg,#202735,#171c26)!important;box-shadow:0 7px 18px rgba(0,0,0,.2)}
-.status-card .label{font-size:9px!important}.status-card .value{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scene{
-  aspect-ratio:auto;min-height:0;height:clamp(330px,54vh,510px);border-radius:25px;border-color:rgba(255,255,255,.14);
-  box-shadow:0 20px 50px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.035);
-  background-position:center center;isolation:isolate;
-}
-.scene::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,15,.03) 30%,rgba(7,10,15,.15) 66%,rgba(7,10,15,.58) 100%)}
-.scene-stage-label{top:12px;left:12px;padding:7px 12px;border:1px solid rgba(255,255,255,.15);background:rgba(10,14,20,.68);backdrop-filter:blur(8px);font-size:11px}
-.combo-box{z-index:12!important}
-.click-guide{
-  bottom:38px;z-index:15;min-width:210px;padding:13px 22px;border-radius:999px;
-  background:linear-gradient(180deg,#ffd768,#f2a91d);border:2px solid rgba(255,255,255,.62);
-  box-shadow:0 7px 0 #9c5a00,0 13px 25px rgba(0,0,0,.42);color:#241400;transform:translateX(-50%);
-}
-.click-guide-icon{display:none}.click-caption,.click-caption b{color:#241400;text-shadow:none;font-family:'Jua',sans-serif;font-size:15px}
-.click-caption::before{content:'💼  '}.scene:active .click-guide{transform:translateX(-50%) translateY(4px);box-shadow:0 3px 0 #9c5a00,0 8px 16px rgba(0,0,0,.35)}
-.progress-wrap{position:absolute;left:50%;bottom:98px;transform:translateX(-50%);width:82%;max-width:none;padding:0;z-index:14}
-.progress-track{height:10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.52);box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
-.progress-label{color:#e4ebf4;text-shadow:0 2px 5px #000;font-size:10px}
-.mission-box{margin-top:10px!important;padding:13px!important;border-radius:18px!important;background:linear-gradient(180deg,#222a38,#171d27)!important;border-color:rgba(255,255,255,.1)!important;box-shadow:var(--shadow)}
-.mission-name{font-size:13px!important}.mission-reward{padding:4px 8px;border-radius:999px;background:rgba(255,194,75,.12)}
-.skill-row{gap:8px!important}.skill-btn{min-height:43px;border-radius:13px!important;box-shadow:0 5px 0 rgba(0,0,0,.28)}
-.tabs{
-  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;width:min(100%,var(--mobile-max));
-  margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(255,255,255,.12);
-  background:rgba(15,19,27,.94);backdrop-filter:blur(18px);box-shadow:0 -12px 30px rgba(0,0,0,.42);
-}
-.tab{padding:7px 5px 6px;border:0!important;border-radius:15px;font-size:10.5px;transition:.18s ease}
-.tab .ic{font-size:22px;margin-bottom:1px}.tab.active{background:linear-gradient(180deg,#3a321e,#2a2418);color:var(--amber);transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.25)}
-.panel-head{padding:14px 3px 10px}.panel-title{font-size:13px;color:#e7edf6}.buy-toggle button{min-width:44px;min-height:34px;border-radius:11px}
-.item{padding:12px;border-radius:17px;margin-bottom:9px;background:linear-gradient(180deg,#202735,#171c25);box-shadow:0 8px 18px rgba(0,0,0,.2)}
-.item-icon{width:48px;height:48px;border-radius:14px}.item-name{font-size:14px}.item-buy{min-width:84px}.item-cost{font-size:16px}
-.prestige-box{border-radius:19px;box-shadow:var(--shadow)}.footer-note{padding:14px 0 4px}
-.toast{top:max(14px,env(safe-area-inset-top));border-radius:999px;box-shadow:var(--shadow)}
-.offline-modal{padding:16px}.offline-card{width:min(100%,420px);border-radius:23px!important;box-shadow:0 24px 70px rgba(0,0,0,.65)}
-@media (min-width:700px){.wrap{padding-top:18px}.scene{height:510px}}
-@media (max-height:720px){.scene{height:405px}.mission-box{padding:10px!important}.status-card{padding:6px 4px!important}}
+
+  /* v1.1: 모바일 하단 메뉴 항상 표시 */
+  @media (max-width: 700px){
+    body{padding-bottom:calc(82px + env(safe-area-inset-bottom));}
+    .wrap{padding-bottom:18px;}
+    .tabs{
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:90;
+      width:100%;
+      max-width:none;
+      margin:0;
+      padding:7px max(8px, env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
+      background:rgba(10,14,21,.96);
+      border-top:1px solid var(--line);
+      border-bottom:0;
+      box-shadow:0 -8px 24px rgba(0,0,0,.38);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    .tab{
+      min-height:58px;
+      padding:7px 4px 5px;
+      border-bottom:0;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:1px;
+    }
+    .tab.active{
+      background:rgba(255,194,75,.12);
+      box-shadow:inset 0 0 0 1px rgba(255,194,75,.25);
+    }
+    .tab .ic{margin:0;font-size:21px;line-height:1;}
+  }
+
+
+  /* ===== FEEDBACK & CELEBRATION V2 ===== */
+  .scene.work-hit{animation:sceneHit .18s ease-out;}
+  @keyframes sceneHit{0%{transform:scale(1)}45%{transform:scale(.992)}100%{transform:scale(1)}}
+  .worker.cheer img,.worker.cheer svg{animation:workerCheer .52s cubic-bezier(.2,.8,.2,1)!important;}
+  @keyframes workerCheer{0%{translate:0 0;rotate:0}45%{translate:0 -12px;rotate:-4deg}72%{translate:0 -5px;rotate:4deg}100%{translate:0 0;rotate:0}}
+  .coin-pop{position:absolute;z-index:10;pointer-events:none;font-size:16px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));animation:coinBurst .72s cubic-bezier(.16,.8,.24,1) forwards;}
+  @keyframes coinBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--coin-x)),calc(-50% + var(--coin-y))) scale(1.05) rotate(var(--coin-r))}}
+  .item.purchase-flash{animation:purchaseFlash .55s ease-out;}
+  @keyframes purchaseFlash{0%{box-shadow:0 0 0 0 rgba(255,194,75,.8);transform:scale(1)}35%{box-shadow:0 0 0 7px rgba(255,194,75,.16);transform:scale(1.018)}100%{box-shadow:0 0 0 0 rgba(255,194,75,0);transform:scale(1)}}
+  .gold-block.bump{animation:hudBump .28s ease-out;}
+  @keyframes hudBump{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .promotion-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,6,12,.78);backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  .promotion-modal.show{opacity:1;pointer-events:auto;}
+  .promotion-card{width:min(420px,100%);position:relative;overflow:hidden;text-align:center;background:linear-gradient(160deg,#2a223d,#171b25 62%,#10151d);border:1px solid rgba(194,156,255,.58);border-radius:26px;padding:28px 22px 22px;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 45px rgba(194,156,255,.16);transform:translateY(24px) scale(.9);transition:transform .42s cubic-bezier(.18,.9,.25,1.2);}
+  .promotion-modal.show .promotion-card{transform:translateY(0) scale(1);}
+  .promotion-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 8deg,transparent 8deg 18deg);animation:raySpin 8s linear infinite;pointer-events:none;}
+  @keyframes raySpin{to{transform:rotate(360deg)}}
+  .promotion-content{position:relative;z-index:2;}
+  .promotion-kicker{font-size:13px;color:var(--amber);font-weight:800;letter-spacing:.18em;}
+  .promotion-icon{font-size:62px;margin:10px 0 2px;animation:promotionBounce 1.2s ease-in-out infinite;}
+  @keyframes promotionBounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  .promotion-title{font-family:'Jua',sans-serif;font-size:35px;color:#fff;margin:0;text-shadow:0 4px 18px rgba(194,156,255,.45);}
+  .promotion-name{font-family:'Jua',sans-serif;font-size:22px;color:var(--violet);margin-top:4px;}
+  .promotion-desc{font-size:13px;color:#c9cfda;line-height:1.55;margin:12px auto 18px;max-width:300px;}
+  .promotion-close{width:100%;border:0;border-radius:14px;padding:13px 16px;background:linear-gradient(180deg,#ffe17b,#ffc24b);color:#322305;font-family:'Jua',sans-serif;font-size:17px;cursor:pointer;box-shadow:0 7px 0 #b87b12;}
+  .promotion-close:active{transform:translateY(4px);box-shadow:0 3px 0 #b87b12;}
+  .confetti{position:fixed;z-index:1001;pointer-events:none;width:9px;height:15px;border-radius:2px;top:-20px;animation:confettiFall var(--fall,1.8s) linear forwards;}
+  @keyframes confettiFall{to{transform:translate(var(--drift,0),110vh) rotate(780deg);opacity:.4}}
+  @media (prefers-reduced-motion:reduce){.promotion-rays,.promotion-icon,.worker img,.worker svg,.particle,.flicker{animation:none!important}.scene.work-hit{animation:none}}
 
 </style>
 </head>
@@ -455,6 +459,21 @@ body{
       <div class="offline-stat"><small>다음 목표</small><b id="offlineNext">첫 승진</b></div>
     </div>
     <button class="offline-close" id="offlineClose" type="button">근무 시작하기</button>
+  </div>
+</div>
+
+
+<div class="promotion-modal" id="promotionModal" aria-hidden="true">
+  <div class="promotion-card" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+    <div class="promotion-rays"></div>
+    <div class="promotion-content">
+      <div class="promotion-kicker">CAREER UP!</div>
+      <div class="promotion-icon" id="promotionIcon">🎉</div>
+      <h2 class="promotion-title" id="promotionTitle">승진!</h2>
+      <div class="promotion-name" id="promotionName">새로운 직급</div>
+      <div class="promotion-desc" id="promotionDesc">더 큰 매장과 새로운 기회가 열렸어요.</div>
+      <button class="promotion-close" id="promotionClose" type="button">새 근무 시작!</button>
+    </div>
   </div>
 </div>
 
@@ -820,6 +839,51 @@ body{
     requestAnimationFrame(animateWalkingWorkers);
   }
 
+
+  function bumpHud(){
+    const hud=document.querySelector('.gold-block');
+    hud.classList.remove('bump'); void hud.offsetWidth; hud.classList.add('bump');
+  }
+  function cheerWorkers(){
+    const workers=[...document.querySelectorAll('.worker')];
+    workers.slice(0,Math.min(5,workers.length)).forEach((w,i)=>{
+      setTimeout(()=>{w.classList.add('cheer');setTimeout(()=>w.classList.remove('cheer'),560)},i*35);
+    });
+  }
+  function burstCoins(x,y,count=6){
+    const scene=document.getElementById('scene');
+    for(let i=0;i<count;i++){
+      const c=document.createElement('div'); c.className='coin-pop'; c.textContent=i%3===0?'✨':'🪙';
+      c.style.left=x+'px'; c.style.top=y+'px';
+      c.style.setProperty('--coin-x',(Math.random()*100-50)+'px');
+      c.style.setProperty('--coin-y',(-35-Math.random()*70)+'px');
+      c.style.setProperty('--coin-r',(Math.random()*360-180)+'deg');
+      scene.appendChild(c); setTimeout(()=>c.remove(),800);
+    }
+  }
+  function punchScene(){
+    const scene=document.getElementById('scene'); scene.classList.remove('work-hit'); void scene.offsetWidth; scene.classList.add('work-hit');
+  }
+  function launchConfetti(){
+    const colors=['#FFC24B','#7FE7FF','#C29CFF','#7ED957','#ff7f9f'];
+    for(let i=0;i<46;i++){
+      const c=document.createElement('div'); c.className='confetti';
+      c.style.left=(Math.random()*100)+'vw'; c.style.background=colors[i%colors.length];
+      c.style.setProperty('--drift',(Math.random()*180-90)+'px'); c.style.setProperty('--fall',(1.35+Math.random()*1.25)+'s');
+      c.style.animationDelay=(Math.random()*.35)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),3000);
+    }
+  }
+  function showPromotion(stage){
+    document.getElementById('promotionIcon').textContent=stage.decor||'🎉';
+    document.getElementById('promotionName').textContent=stage.name;
+    document.getElementById('promotionDesc').textContent=stage.toast||'새로운 근무지가 열렸어요!';
+    const modal=document.getElementById('promotionModal'); modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+    launchConfetti(); cheerWorkers();
+  }
+  document.getElementById('promotionClose').addEventListener('click',()=>{
+    const modal=document.getElementById('promotionModal'); modal.classList.remove('show'); modal.setAttribute('aria-hidden','true');
+  });
+
   // ---------- scene / stage ----------
   function currentStageIndex(){
     let idx = 0;
@@ -843,7 +907,7 @@ body{
     }
     document.getElementById('stageLabel').textContent = stage.name;
     document.getElementById('stageDecor').textContent = stage.decor;
-    if(announce && stage.toast) showToast(stage.toast);
+    if(announce && stage.toast){ showToast(stage.toast); showPromotion(stage); }
   }
   function updateStage(){
     const idx = currentStageIndex();
@@ -908,7 +972,7 @@ body{
           <div class="item-cost ${can ? '' : 'cant'}">${fmt(cost)}원 <span style="font-size:10px;">(x${n})</span></div>
           <div class="item-persec">+${fmt(it.baseProd)}/초 1인당</div>
         </div>`;
-      row.addEventListener('click', () => buyItem(it, n, cost));
+      row.addEventListener('click', () => { row.classList.add('purchase-flash'); buyItem(it, n, cost); });
       list.appendChild(row);
     });
   }
@@ -917,7 +981,7 @@ body{
     state.gold -= cost;
     state.owned[it.id] += n;
     state.skill=Math.min(100,state.skill+Math.min(20,n*3));
-    renderShop(); renderCrowd(); updateStatsInstant(); updateActiveUI(); save();
+    bumpHud(); renderShop(); renderCrowd(); updateStatsInstant(); updateActiveUI(); save();
   }
   function renderUpgrades(){
     const list = document.getElementById('upgradeList');
@@ -939,7 +1003,7 @@ body{
           if(state.gold < u.cost) return;
           state.gold -= u.cost;
           state.upgradesBought[u.id] = true;
-          renderUpgrades(); updateStatsInstant(); save();
+          row.classList.add('purchase-flash'); bumpHud(); renderUpgrades(); updateStatsInstant(); save();
         });
       }
       list.appendChild(row);
@@ -965,7 +1029,7 @@ body{
           if(state.shards < u.cost) return;
           state.shards -= u.cost;
           state.gemUpgradesBought[u.id] = true;
-          renderGemUpgrades(); updateStatsInstant(); save();
+          row.classList.add('purchase-flash'); renderGemUpgrades(); updateStatsInstant(); save();
         });
       }
       list.appendChild(row);
@@ -1054,6 +1118,10 @@ body{
     state.skill=Math.min(100,state.skill+2.2);
     addGold(clickPower(), true, x, y);
     spawnClickEffect(x, y);
+    burstCoins(x, y, state.combo>15 ? 9 : 5);
+    punchScene();
+    if(state.combo===1 || state.combo%10===0) cheerWorkers();
+    bumpHud();
     updateActiveUI(); save();
   });
 
